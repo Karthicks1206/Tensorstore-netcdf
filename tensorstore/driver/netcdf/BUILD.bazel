@@ -1,0 +1,16 @@
+cc_library(
+    name = "netcdf_core",
+    srcs = ["netcdf_metadata.cc"],
+    hdrs = ["netcdf_metadata.h"],
+    deps = ["@homebrew_netcdf//:netcdf"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "netcdf_smoketest",
+    srcs = ["netcdf_smoketest.cc"],
+    deps = [
+        ":netcdf_core",
+        "@homebrew_netcdf//:netcdf",
+    ],
+)

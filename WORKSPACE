@@ -1,3 +1,22 @@
+# Week7: system NetCDF from Homebrew as an external repo (must precede all load() statements)
+new_local_repository(
+    name = "homebrew_netcdf",
+    path = "/opt/homebrew",
+    build_file_content = """
+package(default_visibility = ["//visibility:public"])
+cc_library(
+    name = "netcdf",
+    hdrs = ["include/netcdf.h"],
+    includes = ["include"],
+    linkopts = [
+        "-L/opt/homebrew/lib",
+        "-lnetcdf",
+        "-Wl,-rpath,/opt/homebrew/lib",
+    ],
+)
+""",
+)
+
 workspace(
     name = "tensorstore",
 )
