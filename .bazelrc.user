@@ -1,0 +1,7 @@
+# Week7 local macOS toolchain overrides (SDK/libc++)
+build --cxxopt=-stdlib=libc++
+build --linkopt=-stdlib=libc++
+build --cxxopt=-isysroot$(xcrun --sdk macosx --show-sdk-path)
+build --copt=-isysroot$(xcrun --sdk macosx --show-sdk-path)
+build --cxxopt=-I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include/c++/v1
+build --linkopt=-Wl,-syslibroot,$(xcrun --sdk macosx --show-sdk-path)
